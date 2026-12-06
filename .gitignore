@@ -1,0 +1,26 @@
+@'
+# IDE
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Compilation C# / .NET
+bin/
+obj/
+Debug/
+Release/
+
+# Configuration locale
+.env
+.env.*
+appsettings.Local.json
+appsettings.Development.json
+
+# Fichiers temporaires
+*.tmp
+*.log
+Thumbs.db
+Desktop.ini
+'@ | Set-Content -Encoding ASCII .gitignore
