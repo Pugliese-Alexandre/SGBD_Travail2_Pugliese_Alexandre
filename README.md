@@ -3,17 +3,17 @@
 ## Gestion d'un garage automobile
 
 - Étudiant : Alexandre Pugliese
-- Enseignante : Georgette Collard
+- Enseignante : Mme Georgette Collard
 - Année académique : 2026-2027
 
-## Objectif du projet
+## Présentation du projet
 
-Développer une application de gestion d'un garage automobile en se basant sur le correctif du travail n°1.
+Ce travail consiste à développer une application de gestion d'un garage automobile en se basant sur le correctif du travail n°1.
 
-Le projet est divisé en deux parties :
+Le travail est divisé en deux parties :
 
-- Partie 1 : application console avec accès à une base de données PostgreSQL.
-- Partie 2 : application WPF avec procédures stockées et architecture MVVM.
+- Partie 1 : développement d'une application console avec PostgreSQL.
+- Partie 2 : développement d'une application WPF avec procédures stockées et architecture MVVM.
 
 ## Technologies utilisées
 
@@ -21,25 +21,11 @@ Le projet est divisé en deux parties :
 - DBeaver
 - C# / .NET
 - WPF
-- Git / GitHub
 
 ## Structure du projet
 
 - `Application_Console` : application console.
 - `Application_WPF` : application graphique.
-- `Correctif` : correctif du travail n°1.
-- `Documentation` : documentation du projet.
+- `Correctif` : correctif du premier travail.
+- `Documentation` : documents liés au projet.
 - `SQL` : scripts SQL et procédures stockées.
-
-## Avancement du projet
-
-- [x] Création du repository GitHub
-- [x] Mise en place de la structure du projet
-- [ ] Création de la base de données
-- [ ] Création des tables et contraintes
-- [ ] Insertion des données de test
-- [ ] Développement de l'application console
-- [ ] Tests de l'application console
-- [ ] Création des procédures stockées
-- [ ] Développement de l'application WPF
-- [ ] Tests finaux
