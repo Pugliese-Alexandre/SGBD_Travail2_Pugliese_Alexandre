@@ -3,7 +3,7 @@
 ## Gestion d'un garage automobile
 
 - Étudiant : Alexandre Pugliese
-- Enseignante : Mme Georgette Collard
+- Enseignante : Georgette Collard
 - Année académique : 2026-2027
 
 ## Présentation du projet
