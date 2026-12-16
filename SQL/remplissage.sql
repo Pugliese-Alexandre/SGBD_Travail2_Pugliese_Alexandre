@@ -87,7 +87,3 @@ INSERT INTO rendezVous (immatriculation, date_rendez_vous, heure, motif, statut,
                                                                                                        ('2-MNO-123', CURRENT_DATE + 3, '11:00', 'Freins', 'annulé', NULL),
                                                                                                        ('2-PQR-456', CURRENT_DATE + 4, '14:00', 'Entretien', 'prévu', NULL),
                                                                                                        ('2-STU-789', CURRENT_DATE + 5, '15:00', 'Pneus', 'prévu', NULL);
-
--- Remplissage de la table intervention
-INSERT INTO intervention (identifiant, description, temps_prevu, temps_reel, cout_horaire, numero_reparation, matriculeMecanicien) VALUES
-                                                                                                                                       (1, 'Vidange', 1, 1, 60, 1, 'M001'),
