@@ -103,9 +103,7 @@ CREATE TABLE rendezVous (
                                 FOREIGN KEY (numeroReparation)
                                     REFERENCES reparation(numero),
                             CONSTRAINT ck_rendezVous_statut
-                                CHECK (statut IN ('prévu', 'confirmé', 'annulé', 'réalisé')),
-                            CONSTRAINT ck_rendezVous_date
-                                CHECK (date_rendez_vous >= CURRENT_DATE)
+                                CHECK (statut IN ('prévu', 'confirmé', 'annulé', 'réalisé'))
 );
 
 -- Creation de la table intervention
@@ -167,8 +165,11 @@ CREATE TABLE necessite (
 );
 
 -- Creation de la table mouvement_stock
+CREATE SEQUENCE seq_mouvement_stock;
+
 CREATE TABLE mouvement_stock (
-                                 id_mouvement INTEGER PRIMARY KEY,
+                                 id_mouvement INTEGER PRIMARY KEY
+                                     DEFAULT nextval('seq_mouvement_stock'),
                                  date_mouvement DATE NOT NULL,
                                  type_mouvement VARCHAR(20) NOT NULL,
                                  quantite INTEGER NOT NULL,

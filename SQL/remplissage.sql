@@ -191,4 +191,11 @@ INSERT INTO public.rendezvous (immatriculation, date_rendez_vous, heure, motif, 
     ('2-PQR-456', '2026-12-20', '14:00:00', 'Controle moteur', 'annulé', NULL),
     ('2-STU-789', '2026-12-21', '15:00:00', 'Entretien general', 'prévu', NULL);
 
+SELECT setval(
+               'seq_mouvement_stock',
+               COALESCE((SELECT MAX(id_mouvement) FROM mouvement_stock), 1),
+               EXISTS (SELECT 1 FROM mouvement_stock)
+       );
+
 COMMIT;
+
