@@ -1,4 +1,4 @@
-﻿using GarageAutomobile.AccesDonnees;
+﻿using GarageAutomobile.Presentation;
 
 namespace GarageAutomobile
 {
@@ -6,18 +6,34 @@ namespace GarageAutomobile
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Gestion du garage automobile");
+            MenuClient menuClient = new MenuClient();
+            string? choix;
 
-            try
+            do
             {
-                using var connexion = Connexion.Ouvrir();
+                Console.WriteLine("\n=== GESTION DU GARAGE AUTOMOBILE ===");
+                Console.WriteLine("1. Ajouter un client");
+                Console.WriteLine("0. Quitter");
+                Console.Write("Votre choix : ");
 
-                Console.WriteLine("Connexion a PostgreSQL reussie !");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Erreur de connexion : " + ex.Message);
-            }
+                choix = Console.ReadLine();
+
+                switch (choix)
+                {
+                    case "1":
+                        menuClient.AjouterClient();
+                        break;
+
+                    case "0":
+                        Console.WriteLine("Au revoir !");
+                        break;
+
+                    default:
+                        Console.WriteLine("Choix incorrect.");
+                        break;
+                }
+
+            } while (choix != "0" && choix != null);
         }
     }
 }
