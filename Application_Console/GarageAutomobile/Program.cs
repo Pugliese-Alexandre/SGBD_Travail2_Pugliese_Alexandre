@@ -8,6 +8,7 @@ namespace GarageAutomobile
         {
             MenuClient menuClient = new MenuClient();
             MenuVehicule menuVehicule = new MenuVehicule();
+            MenuRendezVous menuRendezVous = new MenuRendezVous();
 
             string? choix;
 
@@ -16,6 +17,7 @@ namespace GarageAutomobile
                 Console.WriteLine("\n=== GESTION DU GARAGE AUTOMOBILE ===");
                 Console.WriteLine("1. Gestion des clients");
                 Console.WriteLine("2. Gestion des vehicules");
+                Console.WriteLine("3. Gestion des rendez-vous");
                 Console.WriteLine("0. Quitter");
                 Console.Write("Votre choix : ");
 
@@ -29,6 +31,10 @@ namespace GarageAutomobile
 
                     case "2":
                         GestionVehicules(menuVehicule);
+                        break;
+
+                    case "3":
+                        GestionRendezVous(menuRendezVous);
                         break;
 
                     case "0":
@@ -130,6 +136,51 @@ namespace GarageAutomobile
 
                     case "5":
                         menuVehicule.AfficherVehiculesClient();
+                        break;
+
+                    case "0":
+                        break;
+
+                    default:
+                        Console.WriteLine("Choix incorrect.");
+                        break;
+                }
+
+            } while (choix != "0" && choix != null);
+        }
+
+        static void GestionRendezVous(MenuRendezVous menuRendezVous)
+        {
+            string? choix;
+
+            do
+            {
+                Console.WriteLine("\n=== GESTION DES RENDEZ-VOUS ===");
+                Console.WriteLine("1. Ajouter un rendez-vous");
+                Console.WriteLine("2. Modifier un rendez-vous");
+                Console.WriteLine("3. Annuler un rendez-vous");
+                Console.WriteLine("4. Consulter le planning");
+                Console.WriteLine("0. Retour au menu principal");
+                Console.Write("Votre choix : ");
+
+                choix = Console.ReadLine();
+
+                switch (choix)
+                {
+                    case "1":
+                        menuRendezVous.AjouterRendezVous();
+                        break;
+
+                    case "2":
+                        menuRendezVous.ModifierRendezVous();
+                        break;
+
+                    case "3":
+                        menuRendezVous.AnnulerRendezVous();
+                        break;
+
+                    case "4":
+                        menuRendezVous.ConsulterPlanning();
                         break;
 
                     case "0":
