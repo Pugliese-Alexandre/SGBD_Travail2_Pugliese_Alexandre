@@ -9,6 +9,7 @@ namespace GarageAutomobile
             MenuClient menuClient = new MenuClient();
             MenuVehicule menuVehicule = new MenuVehicule();
             MenuRendezVous menuRendezVous = new MenuRendezVous();
+            MenuReparation menuReparation = new MenuReparation();
 
             string? choix;
 
@@ -18,6 +19,7 @@ namespace GarageAutomobile
                 Console.WriteLine("1. Gestion des clients");
                 Console.WriteLine("2. Gestion des vehicules");
                 Console.WriteLine("3. Gestion des rendez-vous");
+                Console.WriteLine("4. Gestion des reparations");
                 Console.WriteLine("0. Quitter");
                 Console.Write("Votre choix : ");
 
@@ -35,6 +37,10 @@ namespace GarageAutomobile
 
                     case "3":
                         GestionRendezVous(menuRendezVous);
+                        break;
+
+                    case "4":
+                        GestionReparations(menuReparation);
                         break;
 
                     case "0":
@@ -181,6 +187,66 @@ namespace GarageAutomobile
 
                     case "4":
                         menuRendezVous.ConsulterPlanning();
+                        break;
+
+                    case "0":
+                        break;
+
+                    default:
+                        Console.WriteLine("Choix incorrect.");
+                        break;
+                }
+
+            } while (choix != "0" && choix != null);
+        }
+
+        static void GestionReparations(MenuReparation menuReparation)
+        {
+            string? choix;
+
+            do
+            {
+                Console.WriteLine("\n=== GESTION DES REPARATIONS ===");
+                Console.WriteLine("1. Ouvrir une reparation");
+                Console.WriteLine("2. Cloturer une reparation");
+                Console.WriteLine("3. Ajouter une intervention");
+                Console.WriteLine("4. Affecter un mecanicien");
+                Console.WriteLine("5. Consulter les interventions");
+                Console.WriteLine("6. Lister les reparations entre deux dates");
+                Console.WriteLine("7. Lister les reparations par mecanicien");
+                Console.WriteLine("0. Retour au menu principal");
+                Console.Write("Votre choix : ");
+
+                choix = Console.ReadLine();
+
+                switch (choix)
+                {
+                    case "1":
+                        menuReparation.OuvrirReparation();
+                        break;
+
+                    case "2":
+                        menuReparation.CloturerReparation();
+                        break;
+
+                    case "3":
+                        menuReparation.AjouterIntervention();
+                        break;
+
+                    case "4":
+                        menuReparation.AffecterMecanicien();
+                        break;
+
+                    case "5":
+                        menuReparation.ConsulterInterventions();
+                        break;
+
+                    case "6":
+                        menuReparation.ListerReparationsEntreDates();
+                        break;
+
+                    case "7":
+                        menuReparation.ListerReparationsParMecanicien();
                         break;
 
                     case "0":
