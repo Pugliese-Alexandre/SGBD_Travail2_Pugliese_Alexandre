@@ -14,15 +14,17 @@ namespace GarageAutomobile.AccesDonnees
             {
                 Host = "localhost",
                 Port = 5432,
-                Database = "garage_automobile_test",
+                Database = Environment.GetEnvironmentVariable("GARAGE_DB_NAME")
+                           ?? "garage_automobile_test",
                 Username = "postgres",
                 Password = motDePasse
             };
 
             var connexion = new NpgsqlConnection(configuration.ConnectionString);
+
             connexion.Open();
 
             return connexion;
         }
     }
-}   
+}
