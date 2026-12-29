@@ -11,6 +11,9 @@ namespace GarageAutomobile
             MenuRendezVous menuRendezVous = new MenuRendezVous();
             MenuReparation menuReparation = new MenuReparation();
             MenuStock menuStock = new MenuStock();
+            MenuFacture menuFacture = new MenuFacture();
+            MenuPieceIntervention menuPieceIntervention =
+                new MenuPieceIntervention();
 
             string? choix;
 
@@ -22,6 +25,7 @@ namespace GarageAutomobile
                 Console.WriteLine("3. Gestion des rendez-vous");
                 Console.WriteLine("4. Gestion des reparations");
                 Console.WriteLine("5. Gestion du stock");
+                Console.WriteLine("6. Gestion des factures");
                 Console.WriteLine("0. Quitter");
                 Console.Write("Votre choix : ");
 
@@ -42,11 +46,16 @@ namespace GarageAutomobile
                         break;
 
                     case "4":
-                        GestionReparations(menuReparation);
+                        GestionReparations(
+                            menuReparation, menuPieceIntervention);
                         break;
 
                     case "5":
                         GestionStock(menuStock);
+                        break;
+
+                    case "6":
+                        GestionFactures(menuFacture);
                         break;
 
                     case "0":
@@ -206,7 +215,9 @@ namespace GarageAutomobile
             } while (choix != "0" && choix != null);
         }
 
-        static void GestionReparations(MenuReparation menuReparation)
+        static void GestionReparations(
+            MenuReparation menuReparation,
+            MenuPieceIntervention menuPieceIntervention)
         {
             string? choix;
 
@@ -220,6 +231,7 @@ namespace GarageAutomobile
                 Console.WriteLine("5. Consulter les interventions");
                 Console.WriteLine("6. Lister les reparations entre deux dates");
                 Console.WriteLine("7. Lister les reparations par mecanicien");
+                Console.WriteLine("8. Gerer les pieces utilisees");
                 Console.WriteLine("0. Retour au menu principal");
                 Console.Write("Votre choix : ");
 
@@ -253,6 +265,10 @@ namespace GarageAutomobile
 
                     case "7":
                         menuReparation.ListerReparationsParMecanicien();
+                        break;
+
+                    case "8":
+                        menuPieceIntervention.AfficherMenu();
                         break;
 
                     case "0":
@@ -313,6 +329,46 @@ namespace GarageAutomobile
 
                     case "7":
                         menuStock.AfficherTop10();
+                        break;
+
+                    case "0":
+                        break;
+
+                    default:
+                        Console.WriteLine("Choix incorrect.");
+                        break;
+                }
+
+            } while (choix != "0" && choix != null);
+        }
+
+        static void GestionFactures(MenuFacture menuFacture)
+        {
+            string? choix;
+
+            do
+            {
+                Console.WriteLine("\n=== GESTION DES FACTURES ===");
+                Console.WriteLine("1. Generer une facture");
+                Console.WriteLine("2. Enregistrer un paiement");
+                Console.WriteLine("3. Consulter les factures impayees");
+                Console.WriteLine("0. Retour au menu principal");
+                Console.Write("Votre choix : ");
+
+                choix = Console.ReadLine();
+
+                switch (choix)
+                {
+                    case "1":
+                        menuFacture.GenererFacture();
+                        break;
+
+                    case "2":
+                        menuFacture.EnregistrerPaiement();
+                        break;
+
+                    case "3":
+                        menuFacture.ConsulterFacturesImpayees();
                         break;
 
                     case "0":
