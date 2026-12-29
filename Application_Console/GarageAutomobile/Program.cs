@@ -10,6 +10,7 @@ namespace GarageAutomobile
             MenuVehicule menuVehicule = new MenuVehicule();
             MenuRendezVous menuRendezVous = new MenuRendezVous();
             MenuReparation menuReparation = new MenuReparation();
+            MenuStock menuStock = new MenuStock();
 
             string? choix;
 
@@ -20,6 +21,7 @@ namespace GarageAutomobile
                 Console.WriteLine("2. Gestion des vehicules");
                 Console.WriteLine("3. Gestion des rendez-vous");
                 Console.WriteLine("4. Gestion des reparations");
+                Console.WriteLine("5. Gestion du stock");
                 Console.WriteLine("0. Quitter");
                 Console.Write("Votre choix : ");
 
@@ -41,6 +43,10 @@ namespace GarageAutomobile
 
                     case "4":
                         GestionReparations(menuReparation);
+                        break;
+
+                    case "5":
+                        GestionStock(menuStock);
                         break;
 
                     case "0":
@@ -247,6 +253,66 @@ namespace GarageAutomobile
 
                     case "7":
                         menuReparation.ListerReparationsParMecanicien();
+                        break;
+
+                    case "0":
+                        break;
+
+                    default:
+                        Console.WriteLine("Choix incorrect.");
+                        break;
+                }
+
+            } while (choix != "0" && choix != null);
+        }
+
+        static void GestionStock(MenuStock menuStock)
+        {
+            string? choix;
+
+            do
+            {
+                Console.WriteLine("\n=== GESTION DU STOCK ===");
+                Console.WriteLine("1. Ajouter une piece detachee");
+                Console.WriteLine("2. Modifier une piece detachee");
+                Console.WriteLine("3. Supprimer une piece detachee");
+                Console.WriteLine("4. Reapprovisionner le stock");
+                Console.WriteLine("5. Consulter les mouvements de stock");
+                Console.WriteLine("6. Lister les pieces sous le seuil minimal");
+                Console.WriteLine("7. Afficher les dix pieces les plus utilisees");
+                Console.WriteLine("0. Retour au menu principal");
+                Console.Write("Votre choix : ");
+
+                choix = Console.ReadLine();
+
+                switch (choix)
+                {
+                    case "1":
+                        menuStock.AjouterPiece();
+                        break;
+
+                    case "2":
+                        menuStock.ModifierPiece();
+                        break;
+
+                    case "3":
+                        menuStock.SupprimerPiece();
+                        break;
+
+                    case "4":
+                        menuStock.ReapprovisionnerStock();
+                        break;
+
+                    case "5":
+                        menuStock.ConsulterMouvementsStock();
+                        break;
+
+                    case "6":
+                        menuStock.ListerPiecesSousSeuil();
+                        break;
+
+                    case "7":
+                        menuStock.AfficherTop10();
                         break;
 
                     case "0":
